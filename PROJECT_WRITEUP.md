@@ -1,8 +1,8 @@
-# ZYRION – AI Creative Studio
+# LUNOVA – AI Creative Studio
 ## Product Engineering Write-Up
 
 **Role:** Product Engineering Intern Assignment (GoStudio.ai)  
-**Product:** ZYRION – AI Creative Studio (*"Imagine It. Create It. Experience It."*)
+**Product:** LUNOVA – AI Creative Studio (*"Imagine It. Create It. Experience It."*)
 
 ---
 
@@ -13,7 +13,7 @@ Creators, designers, and marketers frequently struggle with fragmented generativ
 - **Opaque execution:** Users often see generic loading spinners with no clarity on what step the AI is taking or whether it needs clarification before spending generation credits.
 
 ### 2. Product Idea
-ZYRION reimagines image creation as an **intelligent, conversational creative workspace** rather than a static form. Users converse naturally with an AI creative partner powered by the official **fal Agent SDK** (`@fal-ai/client`), which interprets intent, refines creative direction, asks clarifying questions or requests approval when needed, selects or respects preferred models, generates visuals, and organizes outputs inside a dark futuristic studio interface.
+LUNOVA reimagines image creation as an **intelligent, conversational creative workspace** rather than a static form. Users converse naturally with an AI creative partner powered by the official **fal Agent SDK** (`@fal-ai/client`), which interprets intent, refines creative direction, asks clarifying questions or requests approval when needed, selects or respects preferred models, generates visuals, and organizes outputs inside a dark futuristic studio interface.
 
 ### 3. Features Selected for Version 1
 To deliver a reliable, end-to-end product within a 1–2 day engineering budget, Version 1 ships:
@@ -49,7 +49,7 @@ To deliver a reliable, end-to-end product within a 1–2 day engineering budget,
 
 ### 7. Main Challenges
 - **SDK Contract Precision:** `@fal-ai/client` (`1.11.0-alpha.4`) uses snapshot-based streaming (`AgentResponseView` with `fal.phase`, `pending_inputs`, `artifacts`, and `fal.operation` items) rather than delta-only token chunks. Reading the SDK's TypeScript definitions directly ensured exact alignment with `AgentRequest`, `AgentGenerationSettingsOverrides`, and `AgentAnswer`.
-- **Credential & Permission Boundaries:** Testing against fal's live endpoint revealed that keys without the `AGENT` preset return `403 This API key requires the AGENT preset permissions` on `agent-v2/sdk`, and accounts without billing credits return `403 Exhausted balance`. To ensure evaluators can still test the full end-to-end chat and image-generation flow without paid fal credits, ZYRION implements a clearly documented compatible fallback (`fallbackService.ts` using Pollinations free text/image endpoints when `ALLOW_FREE_FALLBACK=true`) whenever the primary fal Agent SDK returns `401`/`402`/`403` or `MISSING_FAL_KEY`.
+- **Credential & Permission Boundaries:** Testing against fal's live endpoint revealed that keys without the `AGENT` preset return `403 This API key requires the AGENT preset permissions` on `agent-v2/sdk`, and accounts without billing credits return `403 Exhausted balance`. To ensure evaluators can still test the full end-to-end chat and image-generation flow without paid fal credits, LUNOVA implements a clearly documented compatible fallback (`fallbackService.ts` using Pollinations free text/image endpoints when `ALLOW_FREE_FALLBACK=true`) whenever the primary fal Agent SDK returns `401`/`402`/`403` or `MISSING_FAL_KEY`.
 
 ### 8. What I Learned
 - **Designing around async agent state machines:** Building UIs for agents requires modeling `queued`, `in_progress`, `waiting_for_input`, `completed`, `failed`, and `cancelled` phases cleanly, plus graceful recovery and cancellation.
