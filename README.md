@@ -1,4 +1,4 @@
-# ZYRION – AI Creative Studio
+# LUNOVA – AI Creative Studio
 
 > **"Imagine It. Create It. Experience It."**
 
@@ -165,7 +165,7 @@ FRONTEND_ORIGIN=http://localhost:5173
 
 ### Quick Start on Windows
 
-Double-click `start.bat` (or run `.\start.bat` in the project root). It checks Node.js, ensures `backend/.env` and `node_modules` exist, starts both the backend (`http://localhost:3001`) and frontend (`http://localhost:5173`), and opens ZYRION in your browser.
+Double-click `start.bat` (or run `.\start.bat` in the project root). It checks Node.js, ensures `backend/.env` and `node_modules` exist, starts both the backend (`http://localhost:3001`) and frontend (`http://localhost:5173`), and opens LUNOVA in your browser.
 
 ### Manual Start (Two Terminals)
 
@@ -201,7 +201,7 @@ Open `http://localhost:5173` in your browser. Vite automatically proxies `/api/*
    curl http://localhost:3001/api/models
    ```
    You should receive JSON containing `agentModels` and `imageModels`.
-3. In the ZYRION UI (`http://localhost:5173`):
+3. In the LUNOVA UI (`http://localhost:5173`):
    - Click **Create Image** or type `"Generate a futuristic city at sunset."` in the `"Ask anything..."` composer and press **Enter**.
    - Watch the agent stream its response and display the live progress card (`"Your imagination is becoming reality..."`).
    - Once complete, preview, download, regenerate, or create a variation of the generated image.
