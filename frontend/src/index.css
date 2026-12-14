@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zyrion-bg: 8 6 13;
+  --zyrion-sidebar: 5 4 8;
+  --zyrion-panel: 16 11 22;
+  --zyrion-card: 21 16 28;
+  --zyrion-primary: 168 85 247;
+  --zyrion-secondary: 99 102 241;
+  --zyrion-accent: 192 132 252;
+  --zyrion-button: 168 85 247;
+  --zyrion-button-text: 255 255 255;
+  --zyrion-text: 255 255 255;
+  --zyrion-muted: 161 161 170;
+  --zyrion-border: 51 40 61;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: rgb(var(--zyrion-bg));
+    color: rgb(var(--zyrion-text));
+  }
+}
+
+/* Custom sleek themed scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--zyrion-border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--zyrion-primary));
+}
+
+/* Subtle glassmorphism utility */
+.zyrion-glass {
+  background: rgb(var(--zyrion-panel) / 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.zyrion-card-glass {
+  background: rgb(var(--zyrion-card) / 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Theme-aware primary CTA button gradient */
+.zyrion-btn-primary {
+  background-image: linear-gradient(
+    to right,
+    rgb(var(--zyrion-button)),
+    rgb(var(--zyrion-secondary))
+  );
+  color: rgb(var(--zyrion-button-text));
+  box-shadow: 0 0 22px -4px rgb(var(--zyrion-button) / 0.58);
+}
+
+/* Glowing ambient orb background layers */
+.zyrion-orb-core {
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgb(var(--zyrion-text) / 0.92) 0%,
+    rgb(var(--zyrion-accent)) 22%,
+    rgb(var(--zyrion-primary)) 48%,
+    rgb(var(--zyrion-secondary)) 78%,
+    rgb(var(--zyrion-bg) / 0) 100%
+  );
+}
+
+.zyrion-orb-ring {
+  background: conic-gradient(
+    from 0deg,
+    rgb(var(--zyrion-primary) / 0.55),
+    rgb(var(--zyrion-secondary) / 0.25),
+    rgb(var(--zyrion-accent) / 0.65),
+    rgb(var(--zyrion-secondary) / 0.15),
+    rgb(var(--zyrion-primary) / 0.55)
+  );
+}
+
+@keyframes orbSlowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbEmblemSpin3D {
+  0% {
+    transform: rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateY(180deg) rotateZ(4deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+@keyframes orbPlanetPrecess3D {
+  0% {
+    transform: rotateY(-12deg) rotateX(6deg) rotateZ(-2deg);
+  }
+  50% {
+    transform: rotateY(12deg) rotateX(-5deg) rotateZ(2deg);
+  }
+  100% {
+    transform: rotateY(-12deg) rotateX(6deg) rotateZ(-2deg);
+  }
+}
+
+.zyrion-orb-slow-spin {
+  animation: orbSlowSpin 18s linear infinite;
+}
+
+.zyrion-orb-emblem-3d {
+  animation: orbEmblemSpin3D 12s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.zyrion-orb-planet-3d {
+  animation: orbPlanetPrecess3D 10s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
